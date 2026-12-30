@@ -3,6 +3,7 @@ AI-Based Disaster Response Management System — FastAPI Backend
 Infosys Springboard Internship Project
 """
 import logging
+import os
 import sys
 from pathlib import Path
 
@@ -17,7 +18,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import inspect, text
 
 from app.core.config import settings
-from app.core.database import engine, Base, SessionLocal
+from app.core.database import engine, Base, SessionLocal, is_sqlite
 
 # Import all models so Alembic/SQLAlchemy can discover them
 from app.models import (  # noqa: F401
@@ -98,7 +99,14 @@ from app.services.realtime import ws_manager
 
 
 def ensure_schema_updates() -> None:
-    """Safely create new tables and add missing columns on existing local DBs without wiping data."""
+    """Safely create new tables, PostGIS extension (on Postgres), and seed initial demo data if DB is empty."""
+    if not is_sqlite:
+        try:
+            with engine.begin() as conn:
+                conn.execute(text("CREATE EXTENSION IF NOT EXISTS postgis"))
+        except Exception as exc:
+            logger.warning("PostGIS extension notice: %s", exc)
+
     Base.metadata.create_all(bind=engine)
     inspector = inspect(engine)
     if "field_teams" in inspector.get_table_names():
@@ -106,6 +114,28 @@ def ensure_schema_updates() -> None:
         if "contact_phone" not in cols:
             with engine.begin() as conn:
                 conn.execute(text("ALTER TABLE field_teams ADD COLUMN contact_phone VARCHAR(32)"))
+
+    if not os.getenv("PYTEST_CURRENT_TEST"):
+        db_seed = SessionLocal()
+        try:
+            if db_seed.query(User).count() == 0:
+                from seed_data import (
+                    seed_users, seed_depots, seed_resources,
+                    seed_field_teams, seed_disasters, seed_zones,
+                )
+                seed_users(db_seed)
+                seed_depots(db_seed)
+                seed_resources(db_seed)
+                seed_field_teams(db_seed)
+                disasters = seed_disasters(db_seed)
+                if disasters:
+                    seed_zones(db_seed, disasters)
+                logger.info("Auto-seeded initial Aegis AI data on empty database.")
+        except Exception as exc:
+            logger.warning("Auto-seed notice: %s", exc)
+            db_seed.rollback()
+        finally:
+            db_seed.close()
 
     default_phones = {
         "FT-ALPHA-01": "+91-98450-11001",
