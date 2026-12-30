@@ -1,0 +1,43 @@
+# Environment variables & secrets (keep .env.example tracked)
+.env
+.env.local
+.env.*.local
+
+# Python environments & caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local SQLite databases & test artifacts
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+
+# User-uploaded media & runtime logs
+backend/uploads/
+uploads/
+logs/
+*.log
+
+# Frontend dependencies & builds
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.local
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

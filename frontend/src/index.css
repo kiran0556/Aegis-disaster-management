@@ -1,0 +1,370 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   AEGIS AI — Strict 5-Color Emergency Design System
+   Approved Palette ONLY:
+     Cream:         #FFF4D2
+     Golden Yellow: #FFC15C
+     Orange:        #EE7022
+     Deep Brown:    #5B1A03
+     White:         #FFFFFF
+   ============================================================================ */
+:root {
+  --color-cream: #FFF4D2;
+  --color-gold: #FFC15C;
+  --color-orange: #EE7022;
+  --color-brown: #5B1A03;
+  --color-white: #FFFFFF;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--color-cream);
+    color: var(--color-brown);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--color-brown);
+  }
+}
+
+/* ============================================================================
+   Surfaces & Cards
+   ============================================================================ */
+.aegis-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gold);
+  border-radius: 16px;
+  box-shadow: 0 4px 18px -8px var(--color-gold);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+.aegis-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-orange);
+  box-shadow: 0 10px 24px -10px var(--color-gold);
+}
+
+.aegis-surface-cream {
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-gold);
+  border-radius: 14px;
+}
+
+.aegis-surface-soft {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-gold);
+  border-radius: 14px;
+}
+
+/* ============================================================================
+   Buttons
+   ============================================================================ */
+.btn-primary {
+  background-color: var(--color-orange);
+  color: var(--color-white);
+  border: 1px solid var(--color-orange);
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 4px 12px -6px var(--color-orange);
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-gold);
+  border-color: var(--color-orange);
+  color: var(--color-brown);
+  transform: translateY(-1px);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+.btn-primary:focus-visible {
+  outline: 3px solid var(--color-gold);
+  outline-offset: 2px;
+}
+.btn-primary:disabled {
+  background-color: var(--color-gold);
+  border-color: var(--color-gold);
+  color: var(--color-brown);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background-color: var(--color-gold);
+  color: var(--color-brown);
+  border: 1px solid var(--color-gold);
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--color-cream);
+  border-color: var(--color-orange);
+  transform: translateY(-1px);
+}
+.btn-secondary:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 2px;
+}
+.btn-secondary:disabled {
+  background-color: var(--color-cream);
+  color: var(--color-brown);
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background-color: var(--color-white);
+  color: var(--color-brown);
+  border: 1px solid var(--color-gold);
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--color-cream);
+  border-color: var(--color-orange);
+  color: var(--color-orange);
+}
+.btn-outline:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 2px;
+}
+
+/* ============================================================================
+   Form Controls (Input, Select, Textarea)
+   ============================================================================ */
+.aegis-input,
+.aegis-select,
+.aegis-textarea {
+  width: 100%;
+  background-color: var(--color-white);
+  color: var(--color-brown);
+  border: 1px solid var(--color-gold);
+  border-radius: 12px;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.aegis-input::placeholder,
+.aegis-textarea::placeholder {
+  color: var(--color-brown);
+}
+.aegis-input:focus,
+.aegis-select:focus,
+.aegis-textarea:focus {
+  outline: none;
+  border-color: var(--color-orange);
+  box-shadow: 0 0 0 3px var(--color-cream);
+}
+
+/* ============================================================================
+   Tables
+   ============================================================================ */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--color-white);
+}
+.data-table thead tr {
+  background-color: var(--color-cream);
+  border-bottom: 2px solid var(--color-gold);
+}
+.data-table th {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-brown);
+  padding: 0.875rem 1rem;
+  text-align: left;
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+  color: var(--color-brown);
+  vertical-align: middle;
+}
+.data-table tbody tr {
+  border-bottom: 1px solid var(--color-cream);
+  transition: background-color 0.15s ease;
+}
+.data-table tbody tr:hover {
+  background-color: var(--color-cream);
+}
+
+/* ============================================================================
+   Navigation & Sidebar
+   ============================================================================ */
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.875rem;
+  border-radius: 12px;
+  color: var(--color-brown);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+.sidebar-nav-item:hover {
+  background-color: var(--color-cream);
+  border-color: var(--color-gold);
+  color: var(--color-orange);
+}
+.sidebar-nav-item.active {
+  background-color: var(--color-orange);
+  color: var(--color-white);
+  border-color: var(--color-orange);
+  box-shadow: 0 4px 12px -6px var(--color-orange);
+}
+
+.public-nav-link {
+  padding: 0.5rem 0.875rem;
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-brown);
+  border: 1.5px solid transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+.public-nav-link:hover {
+  background-color: var(--color-cream);
+  color: var(--color-orange);
+}
+.public-nav-link.active {
+  background-color: var(--color-orange);
+  color: var(--color-white);
+  border-color: var(--color-orange);
+}
+
+/* ============================================================================
+   Semantic Badges (Strictly 5 Approved Colors + Explicit Text Labels)
+   ============================================================================ */
+.badge-critical {
+  background-color: var(--color-orange);
+  color: var(--color-white);
+  border: 1px solid var(--color-orange);
+}
+.badge-high {
+  background-color: var(--color-gold);
+  color: var(--color-brown);
+  border: 1px solid var(--color-orange);
+}
+.badge-medium {
+  background-color: var(--color-cream);
+  color: var(--color-brown);
+  border: 1px solid var(--color-gold);
+}
+.badge-low {
+  background-color: var(--color-white);
+  color: var(--color-brown);
+  border: 1px solid var(--color-gold);
+}
+
+/* ============================================================================
+   Leaflet Overrides (External map tiles kept intact; controls/popups styled)
+   ============================================================================ */
+.leaflet-container {
+  background: var(--color-cream) !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--color-white) !important;
+  color: var(--color-brown) !important;
+  border: 1px solid var(--color-gold);
+  box-shadow: 0 8px 20px -6px var(--color-gold) !important;
+}
+.leaflet-popup-close-button {
+  color: var(--color-brown) !important;
+}
+.leaflet-tooltip {
+  background: var(--color-white) !important;
+  color: var(--color-brown) !important;
+  border: 1.5px solid var(--color-orange) !important;
+  border-radius: 10px !important;
+  padding: 6px 10px !important;
+  box-shadow: 0 6px 16px -4px var(--color-gold) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--color-cream); }
+::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 999px; border: 2px solid var(--color-cream); }
+::-webkit-scrollbar-thumb:hover { background: var(--color-orange); }
+
+/* ============================================================================
+   Restrained Professional Animations
+   ============================================================================ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(0.97) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.9; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+.animate-fade-up { animation: fade-up 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-fade-in { animation: fade-in 0.3s ease-out both; }
+.animate-modal-in { animation: modal-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-pulse-ring { animation: pulse-ring 1.8s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-up, .animate-fade-in, .animate-modal-in, .animate-pulse-ring {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Map pulsing epicenter marker using approved colors */
+.epicenter-marker {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.epicenter-marker .ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid var(--color-orange);
+  background: var(--color-gold);
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+.epicenter-marker .core {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: var(--color-orange);
+  border: 2px solid var(--color-white);
+  box-shadow: 0 0 0 2px var(--color-brown);
+}
