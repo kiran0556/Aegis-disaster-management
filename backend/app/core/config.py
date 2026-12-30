@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     # Backend
     backend_host: str = "0.0.0.0"
     backend_port: int = 8000
-    cors_origins: str = "http://localhost:5173,http://localhost:5174,http://localhost:5175,http://127.0.0.1:5173,http://127.0.0.1:5174,http://localhost:3000"
+    cors_origins: str = "http://localhost:5173,http://localhost:5174,http://localhost:5175,http://127.0.0.1:5173,http://127.0.0.1:5174,http://localhost:3000,https://aegis-disaster-management.vercel.app"
 
     # External APIs (free / configurable)
     usgs_api_url: str = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary"
@@ -33,7 +33,7 @@ class Settings(BaseSettings):
 
     @property
     def cors_origins_list(self) -> list[str]:
-        return [origin.strip() for origin in self.cors_origins.split(",")]
+        return [origin.strip().rstrip("/") for origin in self.cors_origins.split(",") if origin.strip()]
 
     model_config = {"env_file": ("../.env", ".env"), "extra": "ignore"}
 

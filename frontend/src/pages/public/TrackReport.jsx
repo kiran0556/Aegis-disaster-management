@@ -93,13 +93,15 @@ export default function TrackReport() {
     }
   }, [activeReportId])
 
+  const resolvedReportId = data?.report_id || ''
+
   useEffect(() => {
-    if (!activeReportId) return
+    if (!resolvedReportId) return
     let closedByEffect = false
     let retryTimer = null
 
     const connect = () => {
-      const wsUrl = `${getWsBaseUrl()}/api/ws/track/${encodeURIComponent(activeReportId)}`
+      const wsUrl = `${getWsBaseUrl()}/api/ws/track/${encodeURIComponent(resolvedReportId)}`
       const ws = new WebSocket(wsUrl)
       wsRef.current = ws
 
@@ -121,9 +123,9 @@ export default function TrackReport() {
                 },
               }
             })
-            fetchTrackData(activeReportId)
+            fetchTrackData(resolvedReportId)
           } else if (msg.event === 'mission_status' || msg.event === 'report_status') {
-            fetchTrackData(activeReportId)
+            fetchTrackData(resolvedReportId)
           }
         } catch {
           // ignore
@@ -143,7 +145,7 @@ export default function TrackReport() {
       if (retryTimer) clearTimeout(retryTimer)
       if (wsRef.current) wsRef.current.close()
     }
-  }, [activeReportId])
+  }, [resolvedReportId])
 
   const handleLookup = (e) => {
     e.preventDefault()
