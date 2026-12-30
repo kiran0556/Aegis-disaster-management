@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../hooks/useAuth.jsx'
-import { AlertTriangle, Eye, EyeOff, Loader2, ArrowRight, ArrowLeft } from 'lucide-react'
+import { Eye, EyeOff, Loader2, ArrowRight, ArrowLeft } from 'lucide-react'
 import { Alert } from '../components/UI'
 
 const DEMO_ROLES = [
@@ -48,9 +48,11 @@ export default function Login() {
         </div>
 
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[#EE7022] border border-[#FFC15C] mb-4">
-            <AlertTriangle className="w-8 h-8 text-[#FFFFFF]" />
-          </div>
+          <img
+            src="/aegis-logo.png"
+            alt="Aegis AI Logo"
+            className="w-24 h-24 mx-auto mb-3 object-contain"
+          />
           <h1 className="text-3xl font-extrabold tracking-tight text-[#5B1A03]">
             Aegis <span className="text-[#EE7022]">AI</span>
           </h1>

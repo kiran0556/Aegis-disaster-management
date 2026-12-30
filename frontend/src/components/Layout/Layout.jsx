@@ -109,14 +109,16 @@ export default function Layout() {
 
   const sidebarContent = (isMobile = false) => (
     <>
-      <div className="flex items-center justify-between gap-3 px-4 py-4 border-b border-[#FFC15C] bg-[#FFFFFF] min-h-[64px]">
+      <div className="flex items-center justify-between gap-3 px-4 py-3.5 border-b border-[#FFC15C] bg-[#FFFFFF] min-h-[64px]">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-[#EE7022] border border-[#FFC15C] flex items-center justify-center">
-            <AlertTriangle className="w-4 h-4 text-[#FFFFFF]" />
-          </div>
+          <img
+            src="/aegis-logo.png"
+            alt="Aegis AI Logo"
+            className={`object-contain flex-shrink-0 ${collapsed && !isMobile ? 'w-9 h-9' : 'w-11 h-11'}`}
+          />
           {(!collapsed || isMobile) && (
             <div className="min-w-0">
-              <p className="text-sm font-extrabold text-[#5B1A03] tracking-tight truncate">
+              <p className="text-base font-extrabold text-[#5B1A03] tracking-tight truncate">
                 Aegis <span className="text-[#EE7022]">AI</span>
               </p>
               <p className="text-[11px] font-semibold text-[#EE7022] leading-tight truncate">Command Center</p>

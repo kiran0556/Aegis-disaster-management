@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
-import { AlertTriangle, Shield, Menu, X, Radio, LogIn } from 'lucide-react'
+import { Menu, X, Radio, LogIn } from 'lucide-react'
 
 const PUBLIC_NAV = [
   { to: '/', label: 'Home', end: true },
@@ -18,11 +18,13 @@ export default function PublicLayout() {
       <header className="sticky top-0 z-40 bg-[#FFFFFF] border-b border-[#FFC15C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
           <NavLink to="/" className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-[#EE7022] border border-[#FFC15C] flex items-center justify-center flex-shrink-0">
-              <AlertTriangle className="w-5 h-5 text-[#FFFFFF]" />
-            </div>
+            <img
+              src="/aegis-logo.png"
+              alt="Aegis AI Logo"
+              className="w-11 h-11 sm:w-12 sm:h-12 object-contain flex-shrink-0"
+            />
             <div>
-              <p className="text-base font-extrabold text-[#5B1A03] tracking-tight leading-tight">
+              <p className="text-lg font-extrabold text-[#5B1A03] tracking-tight leading-tight">
                 Aegis <span className="text-[#EE7022]">AI</span>
               </p>
               <p className="text-[11px] font-semibold text-[#5B1A03] leading-tight hidden sm:block">
@@ -95,10 +97,12 @@ export default function PublicLayout() {
       <footer className="bg-[#FFFFFF] text-[#5B1A03] mt-14 border-t border-[#FFC15C]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
           <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#FFF4D2] border border-[#FFC15C] flex items-center justify-center">
-                <Shield className="w-3.5 h-3.5 text-[#EE7022]" />
-              </div>
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/aegis-logo.png"
+                alt="Aegis AI"
+                className="w-8 h-8 object-contain flex-shrink-0"
+              />
               <span className="text-sm font-extrabold text-[#5B1A03]">Aegis AI Command</span>
             </div>
             <p className="text-[#5B1A03] leading-relaxed">
